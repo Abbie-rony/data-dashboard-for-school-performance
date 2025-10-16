@@ -1,0 +1,18 @@
+node.js backend
+
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// routes
+app.use('/api/schools', require('./routes/schools'));
+app.use('/api/attendance', require('./routes/attendance'));
+app.use('/api/exams', require('./routes/exams'));
+app.use('/api/analytics', require('./routes/analytics'));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on ${PORT}`));
+
